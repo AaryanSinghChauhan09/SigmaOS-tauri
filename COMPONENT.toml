@@ -1,0 +1,14 @@
+[component]
+name = "SigmaOS-tauri"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "SigmaOS Tauri desktop webview runtime — app discovery and toolchain management"
+
+[contract]
+provides = ["tauri"]
+depends_on = ["SigmaOS-system"]
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test --offline"

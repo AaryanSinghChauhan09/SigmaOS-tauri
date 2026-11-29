@@ -1,0 +1,14 @@
+[package]
+name = "sigmaos-tauri"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "SigmaOS Tauri desktop webview runtime — app discovery and toolchain management"
+
+[lib]
+name = "sigmaos_tauri"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-tauri"
+path = "src/main.rs"
