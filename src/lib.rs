@@ -15,7 +15,9 @@ pub struct TauriApp {
 impl TauriApp {
     /// Whether the app has a frontend `dist`/`build` output directory.
     pub fn has_build_output(&self) -> bool {
-        ["dist", "build", "out"].iter().any(|d| self.root.join(d).is_dir())
+        ["dist", "build", "out"]
+            .iter()
+            .any(|d| self.root.join(d).is_dir())
     }
 
     /// Path to the tauri config file.
@@ -38,7 +40,10 @@ pub fn discover_apps(dir: &Path) -> Vec<TauriApp> {
         let config = path.join("src-tauri").join("tauri.conf.json");
         if config.is_file() {
             let identifier = extract_identifier(&config);
-            apps.push(TauriApp { root: path, identifier });
+            apps.push(TauriApp {
+                root: path,
+                identifier,
+            });
         }
     }
     apps.sort_by(|a, b| a.root.cmp(&b.root));
@@ -76,8 +81,11 @@ mod tests {
         let base = tmpdir();
         let app = base.join("myapp");
         fs::create_dir_all(app.join("src-tauri")).unwrap();
-        fs::write(app.join("src-tauri").join("tauri.conf.json"),
-            r#"{"identifier":"com.example.myapp","productName":"MyApp"}"#).unwrap();
+        fs::write(
+            app.join("src-tauri").join("tauri.conf.json"),
+            r#"{"identifier":"com.example.myapp","productName":"MyApp"}"#,
+        )
+        .unwrap();
         // Act
         let apps = discover_apps(&base);
         // Assert
@@ -111,7 +119,10 @@ mod tests {
     #[test]
     fn test_config_path_aaa() {
         // Arrange
-        let app = TauriApp { root: PathBuf::from("/x"), identifier: None };
+        let app = TauriApp {
+            root: PathBuf::from("/x"),
+            identifier: None,
+        };
         // Act
         let p = app.config_path();
         // Assert

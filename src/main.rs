@@ -43,7 +43,10 @@ fn usage() -> ! {
 
 fn run_tauri(app_dir: &PathBuf, sub: &str, extra: &[String]) -> Result<(), String> {
     if !app_dir.join("src-tauri").join("tauri.conf.json").is_file() {
-        return Err(format!("{} is not a Tauri app (missing src-tauri/tauri.conf.json)", app_dir.display()));
+        return Err(format!(
+            "{} is not a Tauri app (missing src-tauri/tauri.conf.json)",
+            app_dir.display()
+        ));
     }
     let status = Command::new("cargo")
         .arg("tauri")
@@ -67,7 +70,14 @@ fn main() {
         match args[0].as_str() {
             "info" => {
                 for tool in ["cargo-tauri", "cargo", "node", "npm", "rustc"] {
-                    println!("{tool}: {}", if find_on_path(tool).is_some() { "yes" } else { "no" });
+                    println!(
+                        "{tool}: {}",
+                        if find_on_path(tool).is_some() {
+                            "yes"
+                        } else {
+                            "no"
+                        }
+                    );
                 }
             }
             "apps" => {
@@ -79,7 +89,11 @@ fn main() {
                 let mut found = 0;
                 for dir in dirs {
                     for app in discover_apps(&dir) {
-                        println!("{} [{}]", app.root.display(), app.identifier.as_deref().unwrap_or("?"));
+                        println!(
+                            "{} [{}]",
+                            app.root.display(),
+                            app.identifier.as_deref().unwrap_or("?")
+                        );
                         found += 1;
                     }
                 }
@@ -89,7 +103,11 @@ fn main() {
             }
             "dev" | "build" => {
                 if args.len() < 2 {
-                    return Err(format!("usage: sigmaos-tauri {} <app-dir> [args...]", args[0])).into();
+                    return Err(format!(
+                        "usage: sigmaos-tauri {} <app-dir> [args...]",
+                        args[0]
+                    ))
+                    .into();
                 }
                 let sub = if args[0] == "dev" { "dev" } else { "build" };
                 run_tauri(&PathBuf::from(&args[1]), sub, &args[2..])?;
