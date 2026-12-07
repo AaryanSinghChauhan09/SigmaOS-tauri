@@ -69,7 +69,13 @@ mod tests {
     use std::fs;
 
     fn tmpdir() -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("sigmaos-tauri-test-{}", std::process::id()));
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        static N: AtomicUsize = AtomicUsize::new(0);
+        let dir = std::env::temp_dir().join(format!(
+            "sigmaos-tauri-test-{}-{}",
+            std::process::id(),
+            N.fetch_add(1, Ordering::SeqCst)
+        ));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir

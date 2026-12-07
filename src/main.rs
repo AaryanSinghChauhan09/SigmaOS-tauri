@@ -106,8 +106,7 @@ fn main() {
                     return Err(format!(
                         "usage: sigmaos-tauri {} <app-dir> [args...]",
                         args[0]
-                    ))
-                    .into();
+                    ));
                 }
                 let sub = if args[0] == "dev" { "dev" } else { "build" };
                 run_tauri(&PathBuf::from(&args[1]), sub, &args[2..])?;
