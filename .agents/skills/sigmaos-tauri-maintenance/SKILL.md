@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tauri-maintenance
-description: Maintain SigmaOS-tauri (system): SigmaOS Tauri desktop webview runtime — app discovery and toolchain management
+description: "Maintain SigmaOS-tauri (system): SigmaOS Tauri desktop webview runtime — app discovery and toolchain management"
 ---
 
 # SigmaOS-tauri Maintenance & Parity Skill
