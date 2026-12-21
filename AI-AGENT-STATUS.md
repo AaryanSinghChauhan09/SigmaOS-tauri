@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-tauri
 - **Description:** SigmaOS Tauri desktop webview runtime — app discovery and toolchain management
-- **Implementation:** Rust crate — 2 source file(s), ~286 LOC
+- **Implementation:** Rust — 2 source file(s), ~286 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
