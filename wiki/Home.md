@@ -4,7 +4,7 @@ SigmaOS Tauri desktop webview runtime — app discovery and toolchain management
 
 ## Overview
 
-`SigmaOS-tauri` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-tauri` — SigmaOS Tauri desktop webview runtime — app discovery and toolchain management. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
