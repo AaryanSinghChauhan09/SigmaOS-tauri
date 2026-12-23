@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "SigmaOS Tauri desktop webview runtime — app discovery and toolchain management"
+license = "GPL-3.0-or-later"
 
 [contract]
 provides = ["tauri"]
